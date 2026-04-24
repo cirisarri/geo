@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guía Histórica de Viaje</title>
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  />
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.css"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Guía Histórica de Viaje</h1>
+    <p>
+      Dibuja un polígono en el mapa o escribe un destino. La app encuentra
+      lugares relevantes en Wikipedia y te prepara un resumen del contexto
+      histórico con IA.
+    </p>
+  </header>
+
+  <main>
+    <section class="controls">
+      <div class="row">
+        <input
+          type="text"
+          id="location-text"
+          placeholder="Ej: Camino de Santiago, Toledo, La Rioja, Atenas..."
+          autocomplete="off"
+        />
+        <button id="search-text-btn">Buscar</button>
+      </div>
+
+      <div class="row">
+        <button id="draw-btn">Dibujar polígono</button>
+        <button id="clear-btn">Limpiar</button>
+        <select id="lang-select" title="Idioma de Wikipedia">
+          <option value="es" selected>Wikipedia ES</option>
+          <option value="en">Wikipedia EN</option>
+          <option value="fr">Wikipedia FR</option>
+          <option value="it">Wikipedia IT</option>
+          <option value="de">Wikipedia DE</option>
+          <option value="pt">Wikipedia PT</option>
+        </select>
+      </div>
+
+      <details class="api-config">
+        <summary>Configuración de IA (clave de Anthropic)</summary>
+        <div class="row">
+          <input
+            type="password"
+            id="api-key"
+            placeholder="sk-ant-..."
+            autocomplete="off"
+          />
+          <select id="model-select">
+            <option value="claude-sonnet-4-6" selected>Sonnet 4.6</option>
+            <option value="claude-opus-4-7">Opus 4.7</option>
+            <option value="claude-haiku-4-5-20251001">Haiku 4.5</option>
+          </select>
+        </div>
+        <small>
+          La clave se guarda únicamente en el <code>localStorage</code> de tu
+          navegador. Se envía directamente desde tu equipo a la API de
+          Anthropic.
+        </small>
+      </details>
+
+      <button id="analyze-btn" class="primary" disabled>
+        Analizar contexto histórico
+      </button>
+    </section>
+
+    <section class="map-section">
+      <div id="map"></div>
+    </section>
+
+    <section class="results">
+      <div id="status" class="status"></div>
+      <div id="summary" class="summary"></div>
+      <details id="articles-details" hidden>
+        <summary>Fuentes utilizadas</summary>
+        <ul id="articles"></ul>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <small>
+      Datos de
+      <a href="https://www.openstreetmap.org/copyright" target="_blank"
+        >OpenStreetMap</a
+      >
+      y
+      <a href="https://www.wikipedia.org/" target="_blank">Wikipedia</a>. Resumen
+      generado con
+      <a href="https://www.anthropic.com/" target="_blank">Claude</a>.
+    </small>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
